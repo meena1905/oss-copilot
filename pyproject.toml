@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "oss-copilot"
+version = "0.1.0"
+description = "AI-powered open source contribution toolkit - Find issues, generate fixes, create PRs automatically"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    {name = "vominh1919", email = "vominh1919@gmail.com"}
+]
+keywords = ["github", "open-source", "contributions", "ai", "cli", "automation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+dependencies = [
+    "click>=8.0",
+    "rich>=13.0",
+    "httpx>=0.25",
+    "pyyaml>=6.0",
+    "gitpython>=3.1",
+    "openai>=1.0",
+    "prompt_toolkit>=3.0",
+    "tabulate>=0.9",
+]
+
+[project.scripts]
+oss-copilot = "oss_copilot.cli:main"
+ossc = "oss_copilot.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/vominh1919/oss-copilot"
+Repository = "https://github.com/vominh1919/oss-copilot"
+Documentation = "https://github.com/vominh1919/oss-copilot#readme"
+Issues = "https://github.com/vominh1919/oss-copilot/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "pytest-asyncio>=0.21",
+    "ruff>=0.1",
+    "mypy>=1.0",
+]
+dashboard = [
+    "flask>=3.0",
+    "flask-cors>=4.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
